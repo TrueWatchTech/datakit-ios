@@ -1,6 +1,28 @@
+# 1.6.10
+
+1. Improved automatic `URLSession` instrumentation compatibility with dynamically generated delegate classes and cyclic delegate forwarding.
+2. Added `+[FTSDKAgent reinstallCrashHandlers]` to restore TrueWatch crash collection when another crash reporter replaces its handlers. Call it after TrueWatch RUM crash collection is active and the other reporter has installed its handlers. Improved forwarding for uncaught Objective-C exceptions and BSD signals when multiple crash reporters are installed.
+3. Added opt-in local Crash Monitor diagnostics via `[FTLog enableCrashMonitorLog:YES]`. Logging is disabled by default, can be enabled before SDK initialization, and works independently of SDK debug logging.
+4. Fixed a potential SDK shutdown deadlock involving RUM Resource callbacks. After restart, the SDK ignores late callbacks from requests it was tracking before shutdown.
+5. Added device model mappings for iPhone 18 Pro, iPhone 18 Pro Max, iPhone Duo, and iPhone 17e.
+---
+
+# 1.6.10-beta.1
+
+1. Added `+[FTSDKAgent reinstallCrashHandlers]` to restore TrueWatch crash collection when another crash reporter replaces its handlers. Improved forwarding for uncaught Objective-C exceptions and BSD signals when multiple crash reporters are installed.
+---
+
+# 1.6.10-alpha.1
+
+1. Improved automatic `URLSession` instrumentation compatibility with dynamically generated delegate classes and cyclic delegate forwarding.
+2. Fixed a potential SDK shutdown deadlock involving RUM Resource callbacks. The restarted SDK ignores late callbacks from requests started before shutdown.
+3. Added opt-in local Crash Monitor diagnostics via `[FTLog enableCrashMonitorLog:YES]`. Logging is disabled by default, can be enabled before SDK initialization, and works independently of SDK debug logging.
+4. Added device model mappings for iPhone 18 Pro, iPhone 18 Pro Max, iPhone Duo, and iPhone 17e.
+---
+
 # 1.6.9
 
-1. Automatic Long Task and ANR collection now ignores background stalls by default, and ANR reports retain the application state captured at stall start. Improved stall timing accuracy, captured stack preservation, and monitor startup reliability.
+1. Automatic Long Task and ANR collection now ignores background stalls by default, and ANR reports retain the application state captured at stall start. Improved stall timing accuracy, captured stack preservation, and monitor startup reliability. Prevented SDK method swizzling and automatic View scanning from triggering Objective-C `+initialize` prematurely.
 2. Added `FTRumConfig.enableTraceUserViewLoadingTime` and `viewLoadingTimeClassNameExcludes` to disable automatic page loading-time collection globally or by controller class while preserving RUM View tracking.
 3. Added the RUM Resource `network_signal_strength` field to report network link quality on iOS 26, tvOS 26, and macOS 26 or later. Network state is captured when the Resource starts.
 4. Improved RUM `custom_keys` reporting to include global custom context, user extra properties, and custom event properties.

@@ -188,6 +188,27 @@ NS_ASSUME_NONNULL_BEGIN
 ///   - token: The client authentication token for Dataway
 + (void)setDatawayURL:(NSString *)url clientToken:(NSString *)token;
 
+
+/**
+ * Reinstalls the TrueWatch SDK's handlers for uncaught Objective-C exceptions
+ * and BSD signals, excluding SIGPIPE and SIGTERM.
+ *
+ * Use this method only if another crash reporter replaces the SDK's handlers
+ * without forwarding crash events to them and the order in which the crash
+ * reporters are enabled cannot be changed.
+ *
+ * Call this method after TrueWatch RUM crash collection is active and the other
+ * crash reporter has installed its handlers.
+ *
+ * @warning Handler registration is process-wide. Serialize this call with
+ * other handler registrations. The SDK handles the crash event first and,
+ * when applicable, forwards it to the handler it displaced. Further forwarding
+ * depends on that handler and the SDK's recursion protection. Previously
+ * registered handlers may miss the event. Verify that each crash reporter
+ * you rely on still receives crash events.
+ */
++ (void)reinstallCrashHandlers;
+
 #pragma mark ========== DEPRECATED ==========
 /// Set filter Resource domain
 /// - Parameter handler: Determine whether to collect callback, returns YES to collect, NO to filter out

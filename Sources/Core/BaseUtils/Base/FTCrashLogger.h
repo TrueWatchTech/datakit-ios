@@ -2,6 +2,19 @@
 //  FTCrashLogger.h
 //
 //  Created by hulilei on 2025/6/26.
+//  Copyright 2025 TRUEWATCH TECHNOLOGY INC PTE. LTD.
+//
+//  Licensed under the Apache License, Version 2.0 (the "License");
+//  you may not use this file except in compliance with the License.
+//  You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+//  Unless required by applicable law or agreed to in writing, software
+//  distributed under the License is distributed on an "AS IS" BASIS,
+//  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//  See the License for the specific language governing permissions and
+//  limitations under the License.
 //
 
 #ifndef FTCrashLogger_h
@@ -32,6 +45,10 @@ void ft_asyncLogC(int levelType,const char *level, const char *file,const char *
 #define FTLOG_DEBUG(FMT, ...) a_FTLOG_FULL(FT_LOG_LEVEL_DEBUG,"DEBUG", FMT, ##__VA_ARGS__)
 #define FTLOG_INFO(FMT, ...) a_FTLOG_FULL(FT_LOG_LEVEL_INFO,"INFO", FMT, ##__VA_ARGS__)
 #define FTLOG_WARN(FMT, ...) a_FTLOG_FULL(FT_LOG_LEVEL_WARN,"WARNING", FMT, ##__VA_ARGS__)
+
+// The existing logger resolves the displaced handler only when Crash Monitor logging is enabled.
+#define FTLOG_REINSTALLED_HANDLER(monitor, displaced, installed) \
+    FTLOG_INFO(NULL, (const char *)(monitor), (const void *)(displaced), (const char *)(installed))
 
 #ifdef __cplusplus
 }
